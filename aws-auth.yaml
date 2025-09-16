@@ -1,8 +1,17 @@
+# apiVersion: v1
+# kind: ConfigMap
+# metadata:
+#   name: aws-auth
+#   namespace: kube-system
+# data:
+#   mapRoles: |
+#     - rolearn: arn:aws:iam::179762364808:role/eks-worker-node-role
+#       username: system:node:{{EC2PrivateDNSName}}
+#       groups:
+#         - system:bootstrappers
+#         - system:nodes
+
 apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: aws-auth
-  namespace: kube-system
 data:
   mapRoles: |
     - rolearn: arn:aws:iam::179762364808:role/eks-worker-node-role
@@ -10,3 +19,18 @@ data:
       groups:
         - system:bootstrappers
         - system:nodes
+  mapUsers: |
+    - groups:
+      - default-trainee
+      userarn: arn:aws:iam::179762364808:user/sai
+      username: sai 
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"mapRoles":"- rolearn: arn:aws:iam::179762364808:role/eks-worker-node-role\n  username: system:node:{{EC2PrivateDNSName}}\n  groups:\n    - system:bootstrappers\n    - system:nodes\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"aws-auth","namespace":"kube-system"}}
+  creationTimestamp: "2025-09-16T03:15:55Z"
+  name: aws-auth
+  namespace: kube-system
+  uid: 6001ec60-8436-4c98-92e3-f24ed9db9351
+
